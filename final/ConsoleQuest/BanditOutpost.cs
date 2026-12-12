@@ -1,18 +1,19 @@
 class BanditOutpost : Adventure
 {
-  public BanditOutpost(Hero hero) : base("The Bandit Outpost", CreateEvents(), hero)
+  public BanditOutpost() : base("The Bandit Outpost")
   {
   }
 
-  private static List<Event> CreateEvents()
+  protected override List<Event> CreateEvents(int completions)
   {
     const int gate = 2;
-    const int tunnel = 3;
-    const int chiefShelter = 4;
+    const int tunnel = 4;
+    const int chiefShelter = 5;
 
-    Monster lookout = CreateBandit("Bandit Lookout");
-    Monster guard = CreateBandit("Bandit Guard");
+    Monster lookout = CreateBandit("Bandit Lookout", completions);
+    Monster guard = CreateBandit("Bandit Guard", completions);
     BanditChief chief = new([lookout, guard]);
+    chief.ScaleForCompletions(completions);
 
     return
     [
@@ -22,10 +23,19 @@ class BanditOutpost : Adventure
       ], false),
       new ChoiceEvent([
         "A sentry paces behind the wagon gate. A narrow drainage tunnel runs beneath the palisade."
-      ], false, ["Approach the wagon gate", "Search the drainage tunnel"], -1, [], [gate, tunnel]),
+      ], false, ["Approach the wagon gate", "Search the drainage tunnel"], -1, [gate, tunnel]),
       new CombatEvent([
         "A bandit jumps down from a wagon with a cudgel. Behind him, a deserter draws a battered saber."
-      ], [[CreateBandit("Bandit")], [CreateDeserter()]], nextEventIndex: chiefShelter),
+      ], [[CreateBandit("Bandit", completions)], [CreateDeserter(completions)]]),
+      new CombatEvent([
+        "Beyond the gate, stolen carts and crates hem in a muddy courtyard.",
+        "Two bandits scramble out from behind a cart. Two deserters follow from the tarpaulin shelter."
+      ],
+      [
+        [CreateBandit("Bandit", completions), CreateBandit("Bandit", completions)],
+        [CreateDeserter(completions)],
+        [CreateDeserter(completions)]
+      ], nextEventIndex: chiefShelter),
       new Event([
         "You crawl past a cache of stolen sacks and climb through a gap behind the cookfire.",
         "The gate guards never see you. A trail of muddy bootprints leads to the chief's shelter."
@@ -40,17 +50,18 @@ class BanditOutpost : Adventure
     ];
   }
 
-  private static Monster CreateBandit(string name)
+  private static Monster CreateBandit(string name, int completions)
   {
     Monster bandit = new("Outpost Bandits", [], [], 1, "A raider in a patched coat.", [], name);
     bandit.SetHp(8);
     bandit.SetPower(2);
     bandit.SetArmor(1);
     bandit.SetWeapons([new Weapon("Knotted Cudgel", "A rough branch wrapped in cord for grip.", "club", "blunt", 1)]);
+    bandit.ScaleForCompletions(completions);
     return bandit;
   }
 
-  private static Monster CreateDeserter()
+  private static Monster CreateDeserter(int completions)
   {
     Monster deserter = new("Outpost Bandits", [], [], 2,
       "A former soldier wearing a scavenged mail shirt and no insignia.", [], "Deserter");
@@ -58,6 +69,7 @@ class BanditOutpost : Adventure
     deserter.SetPower(3);
     deserter.SetArmor(2);
     deserter.SetWeapons([new Weapon("Notched Saber", "A worn service blade with a chipped edge.", "sword", "slash", 2)]);
+    deserter.ScaleForCompletions(completions);
     return deserter;
   }
 }

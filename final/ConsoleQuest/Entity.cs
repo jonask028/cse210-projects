@@ -2,13 +2,14 @@ abstract class Entity
 {
   private string _description;
   private string[] _dialogue;
-  private Ability[] _abilities;
+  private List<Ability> _abilities;
   private int _currentHp;
   private int _maxHp;
   private int _power;
   private int _armor;
+  private int _temporaryArmor;
   private string _className;
-  private Weapon[] _weapons;
+  private List<Weapon> _weapons;
 
   public Entity(string description, string[] dialogue, string className)
   {
@@ -21,13 +22,19 @@ abstract class Entity
 
   public string DealDamage(int power, Entity target, string damageType = "")
   {
+    string targetName = target.GetCombatName();
     int damage = target.TakeDamage(power, damageType);
-    return $"{target._className} took {damage} damage.";
+    return $"{GetCombatName()} attacks {targetName} for {damage} damage.";
   }
 
   public string DealDamage(Weapon weapon, Entity target)
   {
     return DealDamage(_power + weapon.GetPower(), target, weapon.GetDamageType());
+  }
+
+  protected virtual string GetCombatName()
+  {
+    return _className;
   }
 
   public int TakeDamage(int amount, string damageType)
@@ -38,7 +45,7 @@ abstract class Entity
     }
 
     long adjustedDamage = AdjustDamageForType(amount, damageType);
-    int damage = (int)Math.Min(_currentHp, Math.Max(1, adjustedDamage - _armor));
+    int damage = (int)Math.Min(_currentHp, Math.Max(1, adjustedDamage - _armor - _temporaryArmor));
     _currentHp -= damage;
     return damage;
   }
@@ -48,19 +55,11 @@ abstract class Entity
     return amount;
   }
 
-  public virtual string GetInfo()
-  {
-    throw new NotImplementedException();
-  }
+  public abstract string GetInfo();
 
   public void DisplayDialogue(string textLine)
   {
     Console.WriteLine(textLine);
-  }
-
-  private string GetDialogueString()
-  {
-    throw new NotImplementedException();
   }
 
   public int GetCurrentHp()
@@ -71,6 +70,20 @@ abstract class Entity
   public void HealToFull()
   {
     _currentHp = _maxHp;
+  }
+
+  public int Heal(int amount)
+  {
+    int healed = Math.Min(_maxHp - _currentHp, Math.Max(0, amount));
+    _currentHp += healed;
+    return healed;
+  }
+
+  protected void IncreaseStats(int hp, int power, int armor)
+  {
+    SetHp(_maxHp + hp);
+    SetPower(_power + power);
+    SetArmor(_armor + armor);
   }
 
   protected bool TrySpendHp(int amount)
@@ -89,17 +102,27 @@ abstract class Entity
     return _power;
   }
 
-  public IReadOnlyList<Weapon> GetWeapons()
+  public List<Weapon> GetWeapons()
   {
     return _weapons;
   }
 
-  public void SetAbilities(Ability[] abilities)
+  public void SetAbilities(List<Ability> abilities)
   {
     _abilities = abilities;
   }
 
-  public void SetWeapons(Weapon[] weapons)
+  public List<Ability> GetAbilities()
+  {
+    return _abilities;
+  }
+
+  public void SetTemporaryArmor(int armor)
+  {
+    _temporaryArmor = armor;
+  }
+
+  public void SetWeapons(List<Weapon> weapons)
   {
     _weapons = weapons;
   }

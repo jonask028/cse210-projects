@@ -4,10 +4,10 @@ class BanditChief : Boss
   private const int _bloodPriceBonus = 2;
   private bool _usedBloodPrice;
 
-  public BanditChief(Monster[] minions)
-    : base(minions, [], "Bandit Chief", "Outpost Bandits", [], [], 2,
+  public BanditChief(List<Monster> minions)
+    : base(minions, "Bandit Chief", "Outpost Bandits", [], [], 2,
       "The chief grips a heavy cleaver with a handle wrapped in stolen saddle leather.",
-      [], [], 20, 3, 1, "Bandit Chief",
+      [], [], 30, 3, 3, "Bandit Chief",
       [new Weapon("Heavy Cleaver", "A butcher's cleaver sharpened on a river stone.", "cleaver", "slash", 2)])
   {
   }
@@ -21,6 +21,11 @@ class BanditChief : Boss
     }
 
     base.TakeTurn(hero);
+  }
+
+  protected override Weapon CreateWeaponLoot()
+  {
+    return new Weapon("Reclaimed Longsword", "A well-kept blade recovered from the chief's stash.", "sword", "slash", 8);
   }
 
   private bool TryBloodPrice()

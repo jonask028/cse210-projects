@@ -2,11 +2,11 @@ class Monk : Hero
 {
   public Monk(
     string? name,
-    Item[] inventory,
+    List<Item> inventory,
     string modifier,
     string[] dialogue
     )
-    : base(name, inventory, modifier, dialogue, "monk")
+    : base(name, inventory, modifier, dialogue, "Monk")
   {
     SetDescription("At one with the universe and in touch with inner peace, your martial skill will leave your foes confounded at the speed of your blows");
     SetHp(30);

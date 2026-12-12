@@ -2,11 +2,11 @@ class Wretch : Hero
 {
   public Wretch(
     string? name,
-    Item[] inventory,
+    List<Item> inventory,
     string modifier,
     string[] dialogue
     )
-    : base(name, inventory, modifier, dialogue, "wretch")
+    : base(name, inventory, modifier, dialogue, "Wretch")
   {
     SetDescription("The lowest of society, a true bottom feeder. Your resourcefullness is all you have.");
     SetHp(20);

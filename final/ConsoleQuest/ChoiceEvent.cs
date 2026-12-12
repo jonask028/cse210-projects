@@ -2,7 +2,6 @@ class ChoiceEvent : Event
 {
   private string[] _choices;
   private int _choice;
-  private Ability[] _consequences;
   private int[]? _destinations;
 
   public ChoiceEvent(
@@ -10,13 +9,11 @@ class ChoiceEvent : Event
     bool completed,
     string[] choices,
     int choice,
-    Ability[] consequences,
     int[]? destinations = null)
     : base(dialogue, completed)
   {
     _choices = choices;
     _choice = choice;
-    _consequences = consequences;
     _destinations = destinations;
   }
 
@@ -37,15 +34,5 @@ class ChoiceEvent : Event
     _choice = choice.Value;
     SetCompleted(true);
     return _destinations?[_choice] ?? nextEventIndex;
-  }
-
-  public string TriggerConsequence()
-  {
-    throw new NotImplementedException();
-  }
-
-  public override string GetInfo()
-  {
-    throw new NotImplementedException();
   }
 }

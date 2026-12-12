@@ -4,6 +4,7 @@ class Monster : Entity
   private string[] _weaknesses;
   private string[] _resistances;
   private int _tier;
+  private bool _hasBeenLooted;
 
   public Monster(
     string faction,
@@ -61,15 +62,43 @@ class Monster : Entity
 
   public virtual void TakeTurn(Hero hero)
   {
-    IReadOnlyList<Weapon> weapons = GetWeapons();
+    List<Weapon> weapons = GetWeapons();
     string result = weapons.Count == 0
       ? DealDamage(GetPower(), hero)
       : DealDamage(weapons[0], hero);
-    Console.WriteLine($"{GetClassName()} attacks. {result}");
+    Console.WriteLine(result);
   }
 
-  public Item LootBody(Item[] lootTable, Entity looter)
+  public void ScaleForCompletions(int completions)
   {
-    throw new NotImplementedException();
+    IncreaseStats(10 * completions, 2 * completions, 2 * completions);
+  }
+
+  public List<Item> LootBody()
+  {
+    if (GetCurrentHp() > 0 || _hasBeenLooted)
+    {
+      return [];
+    }
+
+    _hasBeenLooted = true;
+    List<Item> loot = [];
+    if (Random.Shared.Next(4) == 0)
+    {
+      loot.Add(new HealingPotion());
+    }
+
+    Weapon? weapon = CreateWeaponLoot();
+    if (weapon is not null)
+    {
+      loot.Add(weapon);
+    }
+
+    return loot;
+  }
+
+  protected virtual Weapon? CreateWeaponLoot()
+  {
+    return null;
   }
 }

@@ -1,13 +1,10 @@
 class Boss : Monster
 {
-  private Monster[] _minions;
-  private Boss[] _phases;
-  private int _currentPhase;
+  private List<Monster> _minions;
   private string _bossTitle;
 
   public Boss(
-    Monster[] minions,
-    Boss[] phases,
+    List<Monster> minions,
     string bossTitle,
     string faction,
     string[] weaknesses,
@@ -15,17 +12,15 @@ class Boss : Monster
     int tier,
     string description,
     string[] dialogue,
-    Ability[] abilities,
+    List<Ability> abilities,
     int maxHp,
     int power,
     int armor,
     string className,
-    Weapon[] weapons)
+    List<Weapon> weapons)
     : base(faction, weaknesses, resistances, tier, description, dialogue, className)
   {
     _minions = minions;
-    _phases = phases;
-    _currentPhase = 0;
     _bossTitle = bossTitle;
     SetAbilities(abilities);
     SetHp(maxHp);
@@ -39,18 +34,8 @@ class Boss : Monster
     return $"{_bossTitle} ({GetCurrentHp()} HP)";
   }
 
-  protected IReadOnlyList<Monster> GetMinions()
+  protected List<Monster> GetMinions()
   {
     return _minions;
-  }
-
-  public Boss ChangePhase()
-  {
-    throw new NotImplementedException();
-  }
-
-  public Boss SummonMinion()
-  {
-    throw new NotImplementedException();
   }
 }

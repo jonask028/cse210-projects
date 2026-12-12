@@ -1,35 +1,55 @@
-class Ability : Item
+abstract class Ability : Item
 {
-  private string _attribute;
-  private int _duration;
-  private int _magnitude;
   private int _uses;
   private int _cooldown;
+  private int _remainingUses;
+  private int _remainingCooldown;
 
-  public Ability(
-    string name,
-    string description,
-    string attribute,
-    int duration,
-    int magnitude,
-    int uses,
-    int cooldown)
+  protected Ability(string name, string description, int uses, int cooldown)
     : base(name, description)
   {
-    _attribute = attribute;
-    _duration = duration;
-    _magnitude = magnitude;
     _uses = uses;
     _cooldown = cooldown;
+    StartEncounter();
   }
 
   public override string GetInfo()
   {
-    throw new NotImplementedException();
+    return _uses < 0 ? base.GetInfo() : $"{base.GetInfo()} ({_remainingUses} uses left)";
   }
 
-  public Entity[] UseAbility(Entity user, Entity target)
+  public void StartEncounter()
   {
-    throw new NotImplementedException();
+    _remainingUses = _uses;
+    _remainingCooldown = 0;
   }
+
+  public bool CanUse()
+  {
+    return _remainingUses != 0 && _remainingCooldown == 0;
+  }
+
+  public (int Attacks, int ArmorBonus) UseAbility()
+  {
+    if (!CanUse())
+    {
+      throw new InvalidOperationException("This ability is not ready.");
+    }
+
+    if (_remainingUses > 0)
+    {
+      _remainingUses--;
+    }
+
+    // Finishing this turn consumes the first tick; the cooldown starts on the next turn.
+    _remainingCooldown = _cooldown + 1;
+    return GetTurnEffect();
+  }
+
+  public void FinishTurn()
+  {
+    _remainingCooldown = Math.Max(0, _remainingCooldown - 1);
+  }
+
+  protected abstract (int Attacks, int ArmorBonus) GetTurnEffect();
 }

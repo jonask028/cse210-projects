@@ -2,11 +2,11 @@ class Assassin : Hero
 {
   public Assassin(
     string? name,
-    Item[] inventory,
+    List<Item> inventory,
     string modifier,
     string[] dialogue
     )
-    : base(name, inventory, modifier, dialogue, "assassin")
+    : base(name, inventory, modifier, dialogue, "Assassin")
   {
     SetDescription("A drop of poison in a cup, a flash of a knife in the dark — your targets never see you coming.");
     SetHp(15);

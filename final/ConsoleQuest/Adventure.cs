@@ -1,15 +1,11 @@
-class Adventure
+abstract class Adventure
 {
   private string _title;
-  private List<Event> _events;
-  private Hero _hero;
-  private int _currentEventIndex;
+  private Dictionary<Type, int> _completionsByHeroClass = [];
 
-  public Adventure(string title, List<Event> events, Hero hero)
+  protected Adventure(string title)
   {
     _title = title;
-    _events = events;
-    _hero = hero;
   }
 
   public string GetInfo()
@@ -17,23 +13,39 @@ class Adventure
     return _title;
   }
 
-  public void Play(Menu menu)
+  public bool? Play(Hero hero, Menu menu)
   {
-    Console.WriteLine(GetInfo());
-    while (_currentEventIndex < _events.Count)
+    Type heroClass = hero.GetType();
+    _completionsByHeroClass.TryGetValue(heroClass, out int completions);
+    List<Event> events = CreateEvents(completions);
+    if (hero.GetCurrentHp() == 0)
     {
-      int? nextEvent = _events[_currentEventIndex].Play(_hero, menu, _currentEventIndex + 1);
+      hero.HealToFull();
+    }
+
+    Console.WriteLine(GetInfo());
+    int currentEventIndex = 0;
+    while (currentEventIndex < events.Count)
+    {
+      int? nextEvent = events[currentEventIndex].Play(hero, menu, currentEventIndex + 1);
       if (nextEvent is null)
       {
-        if (_hero.GetCurrentHp() == 0)
+        if (hero.GetCurrentHp() == 0)
         {
           Console.WriteLine("You were defeated.");
+          return false;
         }
 
-        return;
+        return null;
       }
 
-      _currentEventIndex = nextEvent.Value;
+      currentEventIndex = nextEvent.Value;
     }
+
+    _completionsByHeroClass[heroClass] = completions + 1;
+    Console.WriteLine($"{GetInfo()} completions as {hero.GetClassName()}: {completions + 1}");
+    return true;
   }
+
+  protected abstract List<Event> CreateEvents(int completions);
 }

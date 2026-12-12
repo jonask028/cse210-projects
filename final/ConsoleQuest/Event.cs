@@ -9,11 +9,6 @@ class Event
     _completed = completed;
   }
 
-  public virtual string GetInfo()
-  {
-    throw new NotImplementedException();
-  }
-
   public virtual int? Play(Hero hero, Menu menu, int nextEventIndex)
   {
     ShowDialogue();

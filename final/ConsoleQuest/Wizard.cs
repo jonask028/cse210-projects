@@ -2,11 +2,11 @@ class Wizard : Hero
 {
   public Wizard(
     string? name,
-    Item[] inventory,
+    List<Item> inventory,
     string modifier,
     string[] dialogue
     )
-    : base(name, inventory, modifier, dialogue, "wizard")
+    : base(name, inventory, modifier, dialogue, "Wizard")
   {
     SetDescription("A Scholar of the arcane, your magics will reduce your foes to ashes in a single word.");
     SetHp(10);

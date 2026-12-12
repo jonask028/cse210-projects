@@ -13,4 +13,9 @@ class Item
   {
     return $"{_name}: {_description}";
   }
+
+  public string GetName()
+  {
+    return _name;
+  }
 }

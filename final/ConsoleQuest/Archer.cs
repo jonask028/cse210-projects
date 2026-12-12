@@ -2,11 +2,11 @@ class Archer : Hero
 {
   public Archer(
     string? name,
-    Item[] inventory,
+    List<Item> inventory,
     string modifier,
     string[] dialogue
     )
-    : base(name, inventory, modifier, dialogue, "archer")
+    : base(name, inventory, modifier, dialogue, "Archer")
   {
     SetDescription("A marksman of unmatched skill, your arrows always find their way to the bullseye.");
     SetHp(25);
