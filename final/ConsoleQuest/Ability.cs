@@ -1,17 +1,34 @@
-class Ability(string name, string description, string attribute, int duration, int magnitude, int uses, int cooldown) : Item(name, description)
+class Ability : Item
 {
-  private string _attribute = attribute;
-  private int _duration = duration;
-  private int _magnitude = magnitude;
-  private int _uses = uses;
-  private int _cooldown = cooldown;
+  private string _attribute;
+  private int _duration;
+  private int _magnitude;
+  private int _uses;
+  private int _cooldown;
 
-  protected override string GetInfo()
+  public Ability(
+    string name,
+    string description,
+    string attribute,
+    int duration,
+    int magnitude,
+    int uses,
+    int cooldown)
+    : base(name, description)
+  {
+    _attribute = attribute;
+    _duration = duration;
+    _magnitude = magnitude;
+    _uses = uses;
+    _cooldown = cooldown;
+  }
+
+  public override string GetInfo()
   {
     throw new NotImplementedException();
   }
 
-  protected Entity[] UseAbility(Entity user, Entity target)
+  public Entity[] UseAbility(Entity user, Entity target)
   {
     throw new NotImplementedException();
   }

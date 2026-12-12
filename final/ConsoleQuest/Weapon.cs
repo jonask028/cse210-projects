@@ -1,25 +1,33 @@
-class Weapon(string name, string description, string weaponType, string damageType, int power) : Item(name, description)
+class Weapon : Item
 {
-  private string _weaponType = weaponType;
-  private string _damageType = damageType;
-  private int _power = power;
+  private string _weaponType;
+  private string _damageType;
+  private int _power;
 
-  protected int GetPower()
+  public Weapon(string name, string description, string weaponType, string damageType, int power)
+    : base(name, description)
+  {
+    _weaponType = weaponType;
+    _damageType = damageType;
+    _power = power;
+  }
+
+  public int GetPower()
   {
     return _power;
   }
 
-  protected void SetPower(int newPower)
+  public void SetPower(int newPower)
   {
     _power = newPower;
   }
 
-  protected string GetWeaponType()
+  public string GetWeaponType()
   {
     return _weaponType;
   }
 
-  protected string GetDamageType()
+  public string GetDamageType()
   {
     return _damageType;
   }

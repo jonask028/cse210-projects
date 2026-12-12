@@ -1,54 +1,55 @@
-class Boss
-(
-  Monster[] minions,
-  Boss[] phases,
-  string bossTitle,
-  string faction,
-  string[] weaknesses,
-  string[] resistances,
-  string[] immunities,
-  int tier,
-  string description,
-  string[] dialogue,
-  Ability[] abilities,
-  int maxHp,
-  int power,
-  int armor,
-  string className,
-  Weapon[] weapons
-)
-: Monster
-(
-  faction,
-  weaknesses,
-  resistances,
-  immunities,
-  tier,
-  description,
-  dialogue,
-  abilities,
-  maxHp,
-  power,
-  armor,
-  className,
-  weapons
-)
+class Boss : Monster
 {
-  private Monster[] _minions = minions;
-  private Boss[] _phases = phases;
-  private int _currentPhase = 0;
-  private string _bossTitle = bossTitle;
-  protected override string GetInfo()
+  private Monster[] _minions;
+  private Boss[] _phases;
+  private int _currentPhase;
+  private string _bossTitle;
+
+  public Boss(
+    Monster[] minions,
+    Boss[] phases,
+    string bossTitle,
+    string faction,
+    string[] weaknesses,
+    string[] resistances,
+    int tier,
+    string description,
+    string[] dialogue,
+    Ability[] abilities,
+    int maxHp,
+    int power,
+    int armor,
+    string className,
+    Weapon[] weapons)
+    : base(faction, weaknesses, resistances, tier, description, dialogue, className)
+  {
+    _minions = minions;
+    _phases = phases;
+    _currentPhase = 0;
+    _bossTitle = bossTitle;
+    SetAbilities(abilities);
+    SetHp(maxHp);
+    SetPower(power);
+    SetArmor(armor);
+    SetWeapons(weapons);
+  }
+
+  public override string GetInfo()
+  {
+    return $"{_bossTitle} ({GetCurrentHp()} HP)";
+  }
+
+  protected IReadOnlyList<Monster> GetMinions()
+  {
+    return _minions;
+  }
+
+  public Boss ChangePhase()
   {
     throw new NotImplementedException();
   }
 
-  protected Boss ChangePhase()
-  {
-    throw new NotImplementedException();
-  }
-
-  protected Boss SummonMinion()
+  public Boss SummonMinion()
   {
     throw new NotImplementedException();
   }

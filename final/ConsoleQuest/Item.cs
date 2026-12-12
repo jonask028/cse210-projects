@@ -1,10 +1,16 @@
-class Item(string name, string description)
+class Item
 {
-  private string _name = name;
-  private string _description = description;
+  private string _name;
+  private string _description;
 
-  protected virtual string GetInfo()
+  public Item(string name, string description)
   {
-    throw new NotImplementedException();
+    _name = name;
+    _description = description;
+  }
+
+  public virtual string GetInfo()
+  {
+    return $"{_name}: {_description}";
   }
 }
