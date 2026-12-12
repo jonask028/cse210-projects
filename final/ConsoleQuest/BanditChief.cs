@@ -1,7 +1,7 @@
 class BanditChief : Boss
 {
-  private const int BloodPriceCost = 4;
-  private const int BloodPriceBonus = 2;
+  private const int _bloodPriceCost = 4;
+  private const int _bloodPriceBonus = 2;
   private bool _usedBloodPrice;
 
   public BanditChief(Monster[] minions)
@@ -34,17 +34,17 @@ class BanditChief : Boss
       }
     }
 
-    if (livingMinions.Count == 0 || !TrySpendHp(BloodPriceCost))
+    if (livingMinions.Count == 0 || !TrySpendHp(_bloodPriceCost))
     {
       return false;
     }
 
     foreach (Monster minion in livingMinions)
     {
-      minion.SetPower(minion.GetPower() + BloodPriceBonus);
+      minion.SetPower(minion.GetPower() + _bloodPriceBonus);
     }
 
-    Console.WriteLine($"The Bandit Chief uses Blood price, spending {BloodPriceCost} HP. His minions gain {BloodPriceBonus} attack.");
+    Console.WriteLine($"The Bandit Chief uses Blood price, spending {_bloodPriceCost} HP. His minions gain {_bloodPriceBonus} attack.");
     return true;
   }
 }
